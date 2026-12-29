@@ -1,0 +1,14 @@
+patch "Stereo Trim"
+page 0 "Main"
+module input "audio input" 0 1 "Input"
+  option input "channels" "stereo"
+module trim "vca" 0 9 "Trim"
+  option trim "channels" "stereo"
+  set trim "level_control" 48000
+module out "audio output" 0 33 "Output"
+  option out "gain_control" "off"
+  option out "channels" "stereo"
+wire "input.output_L" "trim.audio_in_1" 0
+wire "input.output_R" "trim.audio_in_2" 0
+wire "trim.audio_out_1" "out.input_L" -3
+wire "trim.audio_out_2" "out.input_R" -3

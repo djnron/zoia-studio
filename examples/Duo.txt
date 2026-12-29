@@ -1,0 +1,89 @@
+patch "Two Horizons"
+page 0 "Perform"
+page 1 "Free A"
+page 2 "Free B"
+module input "audio input" 0 1 "Mono In"
+  option input "channels" "left"
+module out "audio output" 0 39 "Stereo Out"
+  option out "gain_control" "off"
+  option out "channels" "stereo"
+module footA "stompswitch" 0 9 "Record A"
+  option footA "stompswitch" "left"
+  option footA "action" "latching"
+  option footA "normally" "zero"
+module stopA "pushbutton" 0 17 "Stop Play A"
+  option stopA "action" "momentary"
+  option stopA "normally" "zero"
+module revA "pushbutton" 0 18 "Reverse A"
+  option revA "action" "latching"
+  option revA "normally" "zero"
+module wetA "value" 0 25 "Wet A"
+  option wetA "output" "0 to 1"
+  set wetA "value" 54000
+module loopA "looper" 1 1 "Loop A"
+  option loopA "max_rec_time" "4s"
+  option loopA "length_edit" "off"
+  option loopA "playback" "loop"
+  option loopA "length" "fixed"
+  option loopA "hear_while_rec" "no"
+  option loopA "play_reverse" "yes"
+  option loopA "overdub" "yes"
+  option loopA "stop_play_button" "yes"
+  set loopA "record" 0
+  set loopA "restart_playback" 0
+  set loopA "speed_pitch" 32767
+  set loopA "reverse_playback" 0
+  set loopA "reset" 0
+  set loopA "stop_play" 0
+module gainA "vca" 1 17 "Return A"
+  option gainA "channels" "1in->1out"
+  set gainA "level_control" 0
+module footB "stompswitch" 0 13 "Record B"
+  option footB "stompswitch" "right"
+  option footB "action" "latching"
+  option footB "normally" "zero"
+module stopB "pushbutton" 0 21 "Stop Play B"
+  option stopB "action" "momentary"
+  option stopB "normally" "zero"
+module revB "pushbutton" 0 22 "Reverse B"
+  option revB "action" "latching"
+  option revB "normally" "zero"
+module wetB "value" 0 29 "Wet B"
+  option wetB "output" "0 to 1"
+  set wetB "value" 54000
+module loopB "looper" 2 1 "Loop B"
+  option loopB "max_rec_time" "4s"
+  option loopB "length_edit" "off"
+  option loopB "playback" "loop"
+  option loopB "length" "fixed"
+  option loopB "hear_while_rec" "no"
+  option loopB "play_reverse" "yes"
+  option loopB "overdub" "yes"
+  option loopB "stop_play_button" "yes"
+  set loopB "record" 0
+  set loopB "restart_playback" 0
+  set loopB "speed_pitch" 32767
+  set loopB "reverse_playback" 0
+  set loopB "reset" 0
+  set loopB "stop_play" 0
+module gainB "vca" 2 17 "Return B"
+  option gainB "channels" "1in->1out"
+  set gainB "level_control" 0
+wire "input.output_L" "out.input_L" -10
+wire "input.output_L" "out.input_R" -10
+wire "input.output_L" "loopA.audio_in" 0
+wire "footA.cv_output" "loopA.record" 0
+wire "stopA.cv_output" "loopA.stop_play" 0
+wire "revA.cv_output" "loopA.reverse_playback" 0
+wire "loopA.audio_out" "gainA.audio_in_1" 0
+wire "wetA.cv_output" "gainA.level_control" 0
+wire "gainA.audio_out_1" "out.input_L" -10
+wire "gainA.audio_out_1" "out.input_R" -16
+wire "input.output_L" "loopB.audio_in" 0
+wire "footB.cv_output" "loopB.record" 0
+wire "stopB.cv_output" "loopB.stop_play" 0
+wire "revB.cv_output" "loopB.reverse_playback" 0
+wire "loopB.audio_out" "gainB.audio_in_1" 0
+wire "wetB.cv_output" "gainB.level_control" 0
+wire "gainB.audio_out_1" "out.input_L" -16
+wire "gainB.audio_out_1" "out.input_R" -10

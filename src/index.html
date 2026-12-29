@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:">
+<title>ZOIA Studio · Patch workbench</title>
+<!--
+/*LICENSE*/
+-->
+<style>/*STYLE*/</style>
+<body><header><strong><i>✳</i> ZOIA <em>Studio</em></strong>
+<select id="start" aria-label="Start project"><option value="">New / Examples</option><option>Blank</option><option value="Gain">Stereo trim</option><option value="Control">Foot and CC</option><option value="Duo">Two Horizons</option></select><button id="open">Open</button><input hidden type="file" id="file" accept=".bin,.json">
+<button id="save">Save project</button><span class="spacer"></span>
+<button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><button id="verify">Validate</button><button class="primary" id="export">Export .bin ↓</button></header>
+<div id="bar"><input id="title" maxlength="16" aria-label="Patch name"><span id="rev"></span><div id="tabs"></div><button id="add" class="dark">＋ Module</button></div>
+<div id="desk"><aside><div class="row"><b>Modules</b><small id="count"></small></div><input type="search" id="filter" placeholder="Find a module…" aria-label="Filter modules"><div id="tree"></div></aside>
+<main id="main"></main><aside id="inspect"></aside></div>
+<footer><span id="status"></span><span class="spacer"></span><button id="about">Studio 0.2 · Help</button></footer>
+<dialog id="modal"><form method="dialog"><button>Close ×</button></form><div id="body"></div></dialog>
+<!--LOAD--></body></html>
